@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon mascot preview</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;font:500 12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px}
+figure img{width:min(100%,560px);height:auto}
+.night{background:#0a0a0b;color:#8d8b86}
+.day{background:#faf3e4;color:#141110}
+@media(max-width:800px){body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<figure class="night"><img src="dragon.svg" alt="Dragon mascot breathing fire"><figcaption>Night theme</figcaption></figure>
+<figure class="day"><img src="dragon.svg" alt="Dragon mascot breathing fire"><figcaption>Day theme</figcaption></figure>
+</body>
+</html>

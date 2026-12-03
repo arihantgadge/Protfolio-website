@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 400" role="img" aria-label="A small sky blue dragon in flight, breathing fire">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ff8a1f" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ef4a23" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bodyClip">
+      <path d="M318 196C290 200 250 225 222 258C180 290 150 322 110 325C80 327 62 312 56 288C52 322 78 350 118 350C170 350 215 335 250 318C290 318 335 290 350 250C356 235 358 225 360 215Z"/>
+    </clipPath>
+    <style>
+      .o{stroke:#141110;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+      .sky{fill:#8fc6e8}.tom{fill:#ef4a23}.deep{fill:#c93a18}.cream{fill:#faf3e4}.butter{fill:#ffd46e}
+      #dragon{animation:bob 2.6s ease-in-out infinite alternate}
+      .wing{transform-origin:252px 240px;animation:flap .9s ease-in-out infinite alternate}
+      .wing.far{animation-delay:-.12s}
+      .eye{transform-origin:396px 170px;animation:blink 4.6s infinite}
+      .f{transform-origin:454px 224px;animation:flick .42s ease-in-out infinite alternate}
+      .f2{animation-duration:.34s;animation-delay:-.1s}
+      .f3{animation-duration:.28s;animation-delay:-.2s}
+      .f4{animation-duration:.24s;animation-delay:-.05s}
+      .glow{transform-origin:580px 226px;animation:pulse .9s ease-in-out infinite alternate}
+      .em{animation:ember 1.5s linear infinite}
+      .em:nth-of-type(2){animation-duration:1.9s;animation-delay:-.6s}
+      .em:nth-of-type(3){animation-duration:1.3s;animation-delay:-.9s}
+      .em:nth-of-type(4){animation-duration:1.7s;animation-delay:-.3s}
+      @keyframes bob{from{transform:translateY(6px) rotate(.6deg)}to{transform:translateY(-6px) rotate(-.6deg)}}
+      @keyframes flap{from{transform:rotate(-12deg)}to{transform:rotate(8deg)}}
+      @keyframes blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
+      @keyframes flick{from{transform:scale(.94,1.06)}to{transform:scale(1.07,.93)}}
+      @keyframes pulse{from{opacity:.7;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
+      @keyframes ember{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(38px,-34px);opacity:0}}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+  </defs>
+
+  <g id="dragon" style="transform-origin:300px 240px">
+    <!-- far wing -->
+    <g transform="translate(30 -4) rotate(6 250 235)">
+      <g class="wing far">
+        <path class="deep o" d="M272 236C264 172 245 110 205 62C165 72 115 98 80 140Q118 150 128 196Q166 196 182 234Q214 232 240 256Z"/>
+      </g>
+    </g>
+
+    <!-- horns, back spikes, tail tip (tucked behind the body) -->
+    <path class="o" fill="#e6dcc4" d="M392 126C380 98 360 80 336 74C350 90 362 106 370 128Z"/>
+    <path class="cream o" d="M358 124C340 104 315 96 290 96C306 108 320 122 334 140Z"/>
+    <g class="cream o">
+      <path d="M303.500 200L289.600 188L286.500 206Z"/>
+      <path d="M277.600 211.200L261.400 202.500L262.400 220.800Z"/>
+      <path d="M251.800 229.100L234.500 223L238.200 240.900Z"/>
+      <path d="M188.700 284.100L175.500 279.700L178.300 293.300Z"/>
+      <path d="M154.500 310.400L143.600 303L141.900 315.900Z"/>
+    </g>
+    <path class="tom o" d="M50 296C30 286 22 262 44 236C66 256 74 280 62 296Z"/>
+
+    <!-- body and tail -->
+    <path class="sky o" d="M318 196C290 200 250 225 222 258C180 290 150 322 110 325C80 327 62 312 56 288C52 322 78 350 118 350C170 350 215 335 250 318C290 318 335 290 350 250C356 235 358 225 360 215Z"/>
+    <g clip-path="url(#bodyClip)">
+      <path class="butter" d="M372 205L372 260L300 340L110 362L120 338C165 328 200 312 240 298C290 284 322 258 332 214Z"/>
+      <g fill="none" stroke="#d9a431" stroke-width="3" stroke-linecap="round">
+        <path d="M328 240L354 247"/><path d="M316 262L340 277"/><path d="M296 280L313 301"/><path d="M270 292L281 315"/><path d="M240 300L247 322"/><path d="M208 312L213 333"/><path d="M176 325L179 344"/>
+      </g>
+      <path fill="#b9ddf2" opacity=".7" d="M300 206C276 214 252 232 236 252C256 240 280 226 304 218Z"/>
+    </g>
+    <path fill="none" class="o" d="M318 196C290 200 250 225 222 258C180 290 150 322 110 325C80 327 62 312 56 288C52 322 78 350 118 350C170 350 215 335 250 318C290 318 335 290 350 250C356 235 358 225 360 215Z"/>
+
+    <!-- legs -->
+    <path class="sky o" d="M242 322C258 326 276 328 292 322C300 330 292 342 276 342C258 342 244 338 234 330Z"/>
+    <ellipse class="sky o" cx="236" cy="306" rx="28" ry="21" transform="rotate(-25 236 306)"/>
+    <path class="sky o" d="M306 258C318 258 332 268 346 278C356 284 366 286 368 294C368 302 356 304 346 300C328 294 312 284 300 272Z"/>
+    <g class="cream" stroke="#141110" stroke-width="2.5"><circle cx="366" cy="291" r="3.5"/><circle cx="363" cy="299" r="3.5"/><circle cx="292" cy="327" r="3.5"/><circle cx="291" cy="336" r="3.5"/></g>
+
+    <!-- near wing -->
+    <g class="wing">
+      <path class="tom o" d="M272 236C264 172 245 110 205 62C165 72 115 98 80 140Q118 150 128 196Q166 196 182 234Q214 232 240 256Z"/>
+      <path fill="none" stroke="#c93a18" stroke-width="5" stroke-linecap="round" d="M205 66Q158 120 130 190M205 66Q190 150 184 228"/>
+      <path fill="#ff7a4d" opacity=".55" d="M250 150C240 116 226 90 208 72C222 104 232 140 240 190Z"/>
+    </g>
+
+    <!-- head -->
+    <path class="tom o" d="M332 178C312 168 292 172 280 186C296 186 304 192 306 202C314 196 322 196 330 200Z"/>
+    <path class="sky o" d="M322 206C302 172 322 124 366 120C398 117 422 134 430 156C452 158 480 168 484 190C485 200 480 207 474 210L460 238C440 254 398 252 366 242C342 234 328 222 322 206Z"/>
+    <ellipse fill="#c4e4f6" opacity=".85" cx="350" cy="144" rx="17" ry="7" transform="rotate(-38 350 144)"/>
+    <ellipse fill="#f6a9c2" cx="376" cy="210" rx="13" ry="7.500"/>
+    <path fill="#6d170c" class="o" d="M420 214C440 210 460 209 474 210L460 238C446 232 432 224 420 214Z"/>
+    <path class="cream" d="M440 211.500L445 221L450 211ZM454 210.500L458.500 219L463 210ZM438 224L445 216.500L449 230Z"/>
+    <ellipse fill="#141110" cx="466" cy="181" rx="3" ry="4.500" transform="rotate(-20 466 181)"/>
+    <g class="eye">
+      <ellipse fill="#141110" cx="396" cy="170" rx="14" ry="18"/>
+      <circle fill="#fff" cx="401" cy="162" r="5.500"/>
+      <circle fill="#fff" cx="391" cy="178" r="2.500"/>
+    </g>
+    <path fill="none" class="o" d="M376 147Q398 141 419 154"/>
+
+    <!-- fire -->
+    <g transform="translate(-8 0)">
+      <ellipse class="glow" cx="580" cy="226" rx="170" ry="100" fill="url(#glow)"/>
+      <path class="f tom" d="M462 224C484 198 528 172 588 150C574 170 578 186 596 190C628 178 668 182 700 206C668 206 648 218 646 232C668 238 684 254 690 278C664 262 640 262 624 268C632 280 632 292 622 304C600 280 556 266 520 254C495 246 472 238 462 224Z"/>
+      <path class="f f2" fill="#ff8a1f" d="M466 224C490 204 528 186 570 172C562 186 568 198 584 202C614 194 646 198 672 212C646 214 630 224 628 236C646 242 660 252 668 266C646 256 626 256 610 260C614 270 614 278 608 288C590 270 552 256 522 246C498 240 478 234 466 224Z"/>
+      <path class="f f3 butter" d="M470 224C494 212 528 202 556 196C552 206 558 214 572 216C596 212 620 214 640 222C620 224 608 230 606 238C620 242 630 248 636 256C618 250 602 250 590 252C574 246 546 242 522 238C500 234 482 230 470 224Z"/>
+      <path class="f f4 cream" d="M474 224C496 218 522 213 546 214C566 215 584 219 598 224C580 228 560 232 538 232C514 232 490 228 474 224Z"/>
+      <g>
+        <circle class="em butter" cx="660" cy="168" r="4"/>
+        <circle class="em" fill="#ff8a1f" cx="704" cy="252" r="3.500"/>
+        <circle class="em tom" cx="628" cy="146" r="3"/>
+        <circle class="em butter" cx="716" cy="198" r="3"/>
+      </g>
+    </g>
+  </g>
+</svg>
