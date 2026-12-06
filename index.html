@@ -227,7 +227,9 @@ footer a{transition:color .3s var(--e)}footer a:hover{color:var(--tomato)}
 .price{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 .tier{border:1px solid var(--soft);border-radius:1.5rem;padding:2rem;display:flex;flex-direction:column;gap:1rem;background:var(--card);transition:background-color .7s}
 .tier h3{font-family:Playfair,serif;font-weight:500;font-size:1.6rem}
-.tier .n{font-weight:700;font-stretch:72%;font-size:3.4rem;line-height:1}
+.tier .n{font-weight:700;font-stretch:72%;font-size:3.4rem;line-height:1}.tier .n small{font-size:.38em;font-weight:500;font-stretch:100%;opacity:.6;margin:0 .35em;vertical-align:.35em}.tier .n small:first-child{margin-left:0}
+.tier{position:relative}.tier .btn{margin-top:auto;align-self:flex-start}.tier.hot{border-color:var(--tomato)}.tier h3{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.tier .tag{background:var(--tomato);color:#faf3e4;border-radius:99px;padding:5px 11px;font-size:11px;font-family:'Geist Mono',monospace}.tier .n small.per{display:block;margin:.5em 0 0;vertical-align:0;font-size:.3em}.tier .n{font-size:clamp(2.6rem,4vw,3.4rem)}
+.opts{list-style:none;padding:0;margin:0 0 .5rem;display:flex;flex-direction:column}.opts li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--soft);font-size:15px}.opts li span{opacity:.75}.opts li b{font-weight:700;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:8px 12px;border-radius:99px;background:var(--tomato);color:#fff;font-weight:600;font-size:16px;line-height:24px;transition:transform .3s var(--e),background .3s var(--e);align-self:flex-start}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
 
@@ -589,9 +591,13 @@ html.case-on{overflow:hidden}
   <section class="sec" id="pricing" data-clip="Pricing">
     <h2 class="h" data-reveal data-fw>Pick a <span class="alt">package</span></h2>
     <div class="price">
-      <div class="tier"><h3>Single project</h3><div class="n">{{price}}</div><p class="p">One film or one website, start to finish.</p><a class="btn" href="#cta">Book a call</a></div>
-      <div class="tier"><h3>Monthly edits</h3><div class="n">{{price}}</div><p class="p">A set number of edits every month, one fixed fee.</p><a class="btn" href="#cta">Book a call</a></div>
-      <div class="tier"><h3>Film plus site</h3><div class="n">{{price}}</div><p class="p">Launch film and landing page, built as one piece.</p><a class="btn" href="#cta">Book a call</a></div>
+      <div class="tier"><h3>Single project</h3><div class="n"><small>from</small> $10</div><p class="p">One video edit, start to finish. Pick the length you need.</p>
+        <ul class="opts"><li><span>30 sec video · 1 revision</span><b>$10</b></li><li><span>60 sec video · 2 revisions</span><b>$15</b></li><li><span>60 sec video · up to 5 revisions</span><b>$20</b></li></ul>
+        <a class="btn" href="#cta" data-start="Video editing">Book a call</a></div>
+      <div class="tier hot"><h3>Monthly edits <span class="tag mono">Best value</span></h3><div class="n">₹25–30k<small class="per">per month</small></div><p class="p">30 edits every month for one fixed fee. Built for creators and brands who post often. The exact price depends on length and style.</p>
+        <ul class="opts"><li><span>Edits per month</span><b>30</b></li><li><span>Per edit, about</span><b>₹1,000</b></li></ul>
+        <a class="btn" href="#cta" data-start="Video editing">Book a call</a></div>
+      <div class="tier"><h3>Film plus site</h3><div class="n">Custom</div><p class="p">Launch film and landing page, built as one piece. You get a fixed quote on the call, before any work starts.</p><a class="btn" href="#cta" data-start="Film and site together">Book a call</a></div>
     </div>
   </section>
 </div>
@@ -924,6 +930,7 @@ const leaveCase = () => { history.replaceState(null, '', location.pathname + loc
 addEventListener('hashchange', route);
 $('#caseClose').addEventListener('click', leaveCase);
 caseEl.addEventListener('input', e => { if (e.target.matches('.ba input')) e.target.parentElement.style.setProperty('--pos', e.target.value + '%'); });
+$('#pricing')?.addEventListener('click', e => { const a = e.target.closest('[data-start]'); const f = $('#cform'); if (a && f) f.elements.need.value = a.dataset.start; });
 caseEl.addEventListener('click', e => { const a = e.target.closest('[data-start]'); if (!a) return; e.preventDefault();
   const f = $('#cform'); if (f) { f.elements.need.value = a.dataset.start; if (a.dataset.like && !f.elements.message.value.trim()) f.elements.message.value = `Hi Arihant, I'd like a website like your "${a.dataset.like}" concept for my brand.
 
