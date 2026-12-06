@@ -886,10 +886,10 @@ function renderCase(c, i) {
   const did = v ? ['Story edit and pacing', 'Color grade', 'Sound design and mix', 'Captions and social cutdowns'] : ['Design and art direction', 'Scroll and 3D motion', 'Build and launch', 'Speed and search basics'];
   caseBody.innerHTML = `
     <header class="case-head"><p class="mono">Sample case · your project goes here</p><h2 class="h" id="caseTitle">${titleHTML(c.title)}</h2>
-      <dl class="case-meta mono"><div><dt>Client</dt><dd>{{client}}</dd></div><div><dt>Role</dt><dd>${v ? 'Edit, color, sound' : 'Design, motion, build'}</dd></div><div><dt>Year</dt><dd>{{year}}</dd></div><div><dt>${v ? 'Length' : 'Live at'}</dt><dd>${v ? '{{length}}' : '{{live_url}}'}</dd></div></dl></header>
+      <dl class="case-meta mono"><div><dt>Role</dt><dd>${v ? 'Edit, color, sound' : 'Design, motion, build'}</dd></div></dl></header>
     <div class="case-frame" style="background:var(--${c.color})">${v
       ? `<div class="case-media">${crop(c.crop)}<span class="play" aria-hidden="true">PLAY</span><span class="case-cap mono">Sample still · the finished film plays here</span></div>`
-      : `<div class="chrome"><u></u><u></u><u></u><span>{{live_url}}</span></div><div class="case-media"><video muted loop playsinline preload="auto" src="${c.video}"></video></div>`}</div>
+      : `<div class="chrome"><u></u><u></u><u></u></div><div class="case-media"><video muted loop playsinline preload="auto" src="${c.video}"></video></div>`}</div>
     <div class="case-cols">
       <section><h3>The brief</h3><p class="p">{{brief}}</p></section>
       <section><h3>What I did</h3><ul class="case-list">${did.map(x => `<li>${x}</li>`).join('')}</ul></section>
