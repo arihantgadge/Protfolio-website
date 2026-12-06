@@ -735,7 +735,7 @@ html.case-on{overflow:hidden}
 /* phone: your number with country code, digits only (e.g. 919876543210). Used by the floating Hire me card for call and WhatsApp. */
 /* web3forms: access key from web3forms.com. Enquiries from the Hire me panel and the contact form are sent straight to the email it was made for.
    The key only allows sending to that inbox, so it is safe in the page. */
-const SITE = { phone: '919226456144', email: 'arihantgadge@gmail.com', calendar: 'https://calendly.com/gadgeaditya04/30min', formEndpoint: '', web3forms: 'e9b7a668-0433-48b1-812e-8df8cdee9953', showreel: 'showreel.mp4?v=2' };
+const SITE = { phone: '919226456144', email: 'arihantgadge@gmail.com', calendar: 'https://calendly.com/gadgeaditya04/30min', formEndpoint: '', web3forms: 'e9b7a668-0433-48b1-812e-8df8cdee9953', showreel: 'showreel.mp4?v=3' };
 /* send one enquiry from the site. fields: {name, need, ...}; rejects if it did not go through */
 async function sendEnquiry(fields) {
   const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
