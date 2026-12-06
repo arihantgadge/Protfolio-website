@@ -116,6 +116,8 @@ footer a{transition:color .3s var(--e)}footer a:hover{color:var(--tomato)}
 .hp-acts .btn{align-self:auto}
 .hp-acts .ghost{background:none;border:1px solid var(--line);color:var(--ink)}.hp-acts .ghost:hover{background:rgba(244,241,234,.08)}
 #hire [hidden]{display:none!important}
+.hp-done{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.hp-done .p{font-size:17px;line-height:1.5}
+#hireNote[data-kind=bad]{color:var(--tomato)}
 .hp-note{font-size:12px;color:var(--mid);line-height:1.45}
 @media(max-width:760px){#hire{left:18px;bottom:44px}#hireBtn .rb-txt small{display:none}.hpanel{padding:18px}.hpanel h3{font-size:1.6rem}}
 #rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
@@ -663,9 +665,11 @@ html.case-on{overflow:hidden}
         </div>
       </fieldset>
       <label class="fld"><span>Project details</span><textarea name="details" rows="3" placeholder="What is it, when do you need it, any budget?" required></textarea><small class="err" role="alert"></small></label>
-      <div class="hp-acts"><button class="btn" type="submit" id="hireWa">Send on WhatsApp</button><button class="btn ghost" type="button" id="hireMail">Send by email</button></div>
-      <p class="hp-note">Your details open in WhatsApp or your email app, ready to send to me. Nothing is stored on this site. Prefer to talk? <a id="hireCal" href="#" target="_blank" rel="noopener"><u>Book a 20-minute call</u></a>.</p>
+      <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="hp-acts"><button class="btn" type="submit" id="hireSend">Send enquiry</button></div>
+      <p class="hp-note" id="hireNote" role="status">Sends your details straight to me and opens WhatsApp with them ready, so you can message me too. Prefer to talk? <a id="hireCal" href="#" target="_blank" rel="noopener"><u>Book a 20-minute call</u></a>.</p>
     </form>
+    <div class="hp-done" id="hireDone" hidden><p class="p"></p><button class="btn ghost" type="button" id="hireAgain">Send another</button></div>
   </div>
   <button class="reelbtn" id="hireBtn" type="button" aria-expanded="false" aria-controls="hirePanel">
     <span class="rb-thumb"><img src="work/listing-reel/wide.jpg" alt=""><span class="rb-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg></span></span>
@@ -684,7 +688,15 @@ html.case-on{overflow:hidden}
    formEndpoint: a form service URL that accepts a JSON POST; leave empty to open the visitor's email app instead
    showreel:     the full reel with sound: a video file, a YouTube link or a Vimeo link */
 /* phone: your number with country code, digits only (e.g. 919876543210). Used by the floating Hire me card for call and WhatsApp. */
-const SITE = { phone: '919226456144', email: 'arihantgadge@gmail.com', calendar: 'https://calendly.com/gadgeaditya04/30min', formEndpoint: '', showreel: 'showreel.mp4' };
+/* web3forms: access key from web3forms.com. Enquiries from the Hire me panel and the contact form are sent straight to the email it was made for.
+   The key only allows sending to that inbox, so it is safe in the page. */
+const SITE = { phone: '919226456144', email: 'arihantgadge@gmail.com', calendar: 'https://calendly.com/gadgeaditya04/30min', formEndpoint: '', web3forms: 'e9b7a668-0433-48b1-812e-8df8cdee9953', showreel: 'showreel.mp4' };
+/* send one enquiry from the site. fields: {name, need, ...}; rejects if it did not go through */
+async function sendEnquiry(fields) {
+  const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify({access_key: SITE.web3forms, subject: `New enquiry: ${fields.need} from ${fields.name}`, from_name: 'Arihant Gadge website', ...fields})});
+  const j = await r.json().catch(() => ({})); if (!r.ok || !j.success) throw new Error(j.message || r.status);
+}
 (() => {
   const f = document.getElementById('cform'), note = document.getElementById('fnote'), book = document.getElementById('bookBtn'), mail = document.getElementById('mailLink'), send = f.querySelector('button[type=submit]');
   if (SITE.calendar) book.href = SITE.calendar;
@@ -703,9 +715,10 @@ const SITE = { phone: '919226456144', email: 'arihantgadge@gmail.com', calendar:
     const bad = Object.keys(rules).map(n => f.elements[n]).filter(el => !check(el));
     if (bad.length) { bad[0].focus(); tell('Check the highlighted fields.', 'bad'); return; }
     const d = Object.fromEntries(new FormData(f)); delete d.company_site;
-    if (SITE.formEndpoint) {
+    if (SITE.web3forms || SITE.formEndpoint) {
       send.disabled = true; send.textContent = 'Sending'; tell('');
-      try { const r = await fetch(SITE.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(d)}); if (!r.ok) throw new Error(r.status);
+      try { if (SITE.web3forms) await sendEnquiry({name: d.name, email: d.email, need: d.need, budget: d.budget || 'not set', message: d.message, form: 'Contact section'});
+        else { const r = await fetch(SITE.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(d)}); if (!r.ok) throw new Error(r.status); }
         f.reset(); tell(`Enquiry sent. I will reply to ${d.email}.`, 'ok'); dispatchEvent(new CustomEvent('enquiry')); }
       catch { tell(SITE.email ? `Sending failed. Email ${SITE.email} instead.` : 'Sending failed. Check your connection and try again.', 'bad'); }
       send.disabled = false; send.textContent = 'Send enquiry';
@@ -882,7 +895,7 @@ route();
   const box = $('#hire'), btn = $('#hireBtn'), panel = $('#hirePanel'), f = $('#hireForm'), F = f.elements, num = (SITE.phone || '').replace(/\D/g, '');
   const pretty = num.length > 10 ? `+${num.slice(0, num.length - 10)} ${num.slice(-10, -5)} ${num.slice(-5)}` : num;
   if (num) { $('#hireTel').href = 'tel:+' + num; $('#hireTel').textContent = pretty; }
-  else { $('#hireDirect').hidden = true; $('#hireWa').textContent = 'Send by email'; $('#hireMail').hidden = true; }
+  else $('#hireDirect').hidden = true;
   if (SITE.calendar) $('#hireCal').href = SITE.calendar; else $('#hireCal').closest('a').replaceWith('Write to ' + SITE.email + '.');
   let open = false, inCta = false;
   const sync = () => { const h = document.documentElement, th = $('#theater');
@@ -911,8 +924,21 @@ route();
   const brief = () => `Hi Arihant, I'd like to hire you.\n\nName: ${F.name.value.trim()}\nContact number: ${F.phone.value.trim()}\nNeed: ${F.need.value}\nProject details: ${F.details.value.trim()}`;
   const ok = () => { const bad = Object.keys(rules).map(k => F[k]).filter(el => !check(el)); if (bad.length) { bad[0].focus(); return false; } return true; };
   const mail = () => { location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Project enquiry: ' + F.need.value + ' from ' + F.name.value.trim())}&body=${encodeURIComponent(brief())}`; };
-  f.addEventListener('submit', e => { e.preventDefault(); if (!ok()) return; num ? window.open(`https://wa.me/${num}?text=${encodeURIComponent(brief())}`, '_blank', 'noopener') : mail(); });
-  $('#hireMail').addEventListener('click', () => ok() && mail());
+  const wa = () => window.open(`https://wa.me/${num}?text=${encodeURIComponent(brief())}`, '_blank', 'noopener');
+  const send = $('#hireSend'), note = $('#hireNote'), done = $('#hireDone'), noteHTML = note.innerHTML;
+  /* one click: the enquiry is emailed to me from the site, and WhatsApp opens with the same brief.
+     WhatsApp opens inside the click itself so browsers do not block it; the email is already on its way. */
+  f.addEventListener('submit', async e => { e.preventDefault(); if (F.botcheck.value || !ok()) return;
+    if (!SITE.web3forms) return num ? wa() : mail();
+    send.disabled = true; send.textContent = 'Sending'; note.innerHTML = noteHTML; delete note.dataset.kind;
+    const job = sendEnquiry({name: F.name.value.trim(), phone: F.phone.value.trim(), need: F.need.value, message: F.details.value.trim(), form: 'Hire me panel'});
+    if (num) wa();
+    try { await job;
+      done.querySelector('.p').textContent = `Thanks, ${F.name.value.trim().split(' ')[0]}! Your enquiry is with me.${num ? ' WhatsApp has opened with the same details: tap send there to reach me even faster.' : ''} I'll get back to you on ${F.phone.value.trim()} soon.`;
+      f.reset(); f.hidden = true; $('#hireDirect').hidden = true; done.hidden = false; $('#hireTitle').textContent = 'Enquiry sent ✓'; $('#hireAgain').focus({preventScroll:true}); dispatchEvent(new CustomEvent('enquiry')); }
+    catch { note.textContent = num ? "The email didn't go through, but WhatsApp has your details ready: just tap send there." : `That didn't go through. Email ${SITE.email} instead.`; note.dataset.kind = 'bad'; }
+    send.disabled = false; send.textContent = 'Send enquiry'; });
+  $('#hireAgain').addEventListener('click', () => { $('#hireTitle').textContent = 'Tell me about your project'; done.hidden = true; f.hidden = false; $('#hireDirect').hidden = !num; F.name.focus({preventScroll:true}); });
 })();
 
 /* ---- menu: full screen panel, links numbered like the timeline, current section marked ---- */
