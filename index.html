@@ -662,12 +662,12 @@ html.case-on{overflow:hidden}
         <label class="fld"><span>Budget, if you have one</span><input name="budget" autocomplete="off"></label>
         <label class="fld"><span>About the project</span><textarea name="message" rows="4" required></textarea><small class="err" role="alert"></small></label>
         <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="frow"><button class="btn" type="submit">Send enquiry</button><p class="fnote" id="fnote" role="status"></p></div>
+        <div class="frow"><div class="hp-acts"><button class="btn" type="submit" id="cWa" value="whatsapp">Send on WhatsApp</button><button class="btn ghost" type="submit" id="cMail" value="email">Send by email</button></div><p class="fnote" id="fnote" role="status"></p></div>
       </form>
     </div>
   </div>
 </section>
-<footer class="mono"><span>© 2026 Arihant Gadge</span><span><a href="mailto:arihantgadge@gmail.com">arihantgadge@gmail.com</a> · <a href="https://www.instagram.com/arihant_gadge/" target="_blank" rel="noopener">Instagram</a></span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
+<footer class="mono"><span>© 2026 Arihant Gadge</span><span><a href="https://wa.me/919226456144" target="_blank" rel="noopener">WhatsApp +91 92264 56144</a> · <a href="mailto:arihantgadge@gmail.com">arihantgadge@gmail.com</a> · <a href="https://www.instagram.com/arihant_gadge/" target="_blank" rel="noopener">Instagram</a></span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
 
 <div class="theater" id="theater" role="dialog" aria-modal="true" aria-label="Showreel" data-lenis-prevent>
   <div class="th-top mono"><span>Showreel 2026</span><span id="thNote"></span><button id="thClose" type="button">Close ✕</button></div>
@@ -743,7 +743,8 @@ async function sendEnquiry(fields) {
   const j = await r.json().catch(() => ({})); if (!r.ok || !j.success) throw new Error(j.message || r.status);
 }
 (() => {
-  const f = document.getElementById('cform'), note = document.getElementById('fnote'), book = document.getElementById('bookBtn'), mail = document.getElementById('mailLink'), send = f.querySelector('button[type=submit]');
+  const f = document.getElementById('cform'), note = document.getElementById('fnote'), book = document.getElementById('bookBtn'), mail = document.getElementById('mailLink'), btns = [...f.querySelectorAll('button[type=submit]')], waNum = (SITE.phone || '').replace(/\D/g, '');
+  if (!waNum) { document.getElementById('cWa').hidden = true; document.getElementById('cMail').classList.remove('ghost'); }
   if (SITE.calendar) book.href = SITE.calendar;
   else { book.removeAttribute('href'); book.removeAttribute('target'); book.setAttribute('aria-disabled', 'true'); book.classList.add('off'); book.textContent = 'Pick a time: {{calendar_link}}'; }
   if (SITE.email) { mail.href = 'mailto:' + SITE.email; mail.textContent = SITE.email; }
@@ -760,13 +761,22 @@ async function sendEnquiry(fields) {
     const bad = Object.keys(rules).map(n => f.elements[n]).filter(el => !check(el));
     if (bad.length) { bad[0].focus(); tell('Check the highlighted fields.', 'bad'); return; }
     const d = Object.fromEntries(new FormData(f)); delete d.company_site;
+    const viaWa = !!waNum && e.submitter?.value !== 'email', used = e.submitter || btns[0], label = used.textContent;
+    const waText = `Hi Arihant, I'd like to hire you.
+
+Name: ${d.name}
+Email: ${d.email}
+Need: ${d.need}
+Budget: ${d.budget || 'not set'}
+About the project: ${d.message}`;
+    if (viaWa) window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener');
     if (SITE.web3forms || SITE.formEndpoint) {
-      send.disabled = true; send.textContent = 'Sending'; tell('');
-      try { if (SITE.web3forms) await sendEnquiry({name: d.name, email: d.email, need: d.need, budget: d.budget || 'not set', message: d.message, form: 'Contact section'});
+      btns.forEach(b => b.disabled = true); used.textContent = 'Sending'; tell('');
+      try { if (SITE.web3forms) await sendEnquiry({name: d.name, email: d.email, need: d.need, budget: d.budget || 'not set', message: d.message, form: 'Contact section', sent_via: viaWa ? 'WhatsApp + email' : 'Email'});
         else { const r = await fetch(SITE.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(d)}); if (!r.ok) throw new Error(r.status); }
-        f.reset(); tell(`Enquiry sent. I will reply to ${d.email}.`, 'ok'); dispatchEvent(new CustomEvent('enquiry')); }
-      catch { tell(SITE.email ? `Sending failed. Email ${SITE.email} instead.` : 'Sending failed. Check your connection and try again.', 'bad'); }
-      send.disabled = false; send.textContent = 'Send enquiry';
+        f.reset(); tell(viaWa ? `Enquiry sent. WhatsApp has opened with the same details: tap send there to reach me even faster.` : `Enquiry sent. I will reply to ${d.email}.`, 'ok'); dispatchEvent(new CustomEvent('enquiry')); }
+      catch { tell(viaWa ? "The email didn't go through, but WhatsApp has your details ready: just tap send there." : SITE.email ? `Sending failed. Email ${SITE.email} instead.` : 'Sending failed. Check your connection and try again.', 'bad'); }
+      btns.forEach(b => b.disabled = false); used.textContent = label;
     } else if (SITE.email) {
       location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Project enquiry: ' + d.need)}&body=${encodeURIComponent(`${d.message}\n\nBudget: ${d.budget || 'not set'}\n${d.name}\n${d.email}`)}`;
       tell('Your email app is opening with the enquiry filled in.', 'ok'); dispatchEvent(new CustomEvent('enquiry'));
