@@ -666,8 +666,8 @@ html.case-on{overflow:hidden}
       </fieldset>
       <label class="fld"><span>Project details</span><textarea name="details" rows="3" placeholder="What is it, when do you need it, any budget?" required></textarea><small class="err" role="alert"></small></label>
       <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="hp-acts"><button class="btn" type="submit" id="hireSend">Send enquiry</button></div>
-      <p class="hp-note" id="hireNote" role="status">Sends your details straight to me and opens WhatsApp with them ready, so you can message me too. Prefer to talk? <a id="hireCal" href="#" target="_blank" rel="noopener"><u>Book a 20-minute call</u></a>.</p>
+      <div class="hp-acts"><button class="btn" type="submit" id="hireWa" value="whatsapp">Send on WhatsApp</button><button class="btn ghost" type="submit" id="hireSend" value="email">Send by email</button></div>
+      <p class="hp-note" id="hireNote" role="status">Either way your details reach my inbox. WhatsApp also opens a chat with them ready to send. Prefer to talk? <a id="hireCal" href="#" target="_blank" rel="noopener"><u>Book a 20-minute call</u></a>.</p>
     </form>
     <div class="hp-done" id="hireDone" hidden><p class="p"></p><button class="btn ghost" type="button" id="hireAgain">Send another</button></div>
   </div>
@@ -895,7 +895,7 @@ route();
   const box = $('#hire'), btn = $('#hireBtn'), panel = $('#hirePanel'), f = $('#hireForm'), F = f.elements, num = (SITE.phone || '').replace(/\D/g, '');
   const pretty = num.length > 10 ? `+${num.slice(0, num.length - 10)} ${num.slice(-10, -5)} ${num.slice(-5)}` : num;
   if (num) { $('#hireTel').href = 'tel:+' + num; $('#hireTel').textContent = pretty; }
-  else $('#hireDirect').hidden = true;
+  else { $('#hireDirect').hidden = true; $('#hireWa').hidden = true; $('#hireSend').classList.remove('ghost'); }
   if (SITE.calendar) $('#hireCal').href = SITE.calendar; else $('#hireCal').closest('a').replaceWith('Write to ' + SITE.email + '.');
   let open = false, inCta = false;
   const sync = () => { const h = document.documentElement, th = $('#theater');
@@ -913,6 +913,8 @@ route();
     /* on the hero, sit level with the showreel button; elsewhere drop to the corner */
     const q = reel.getBoundingClientRect(), hero = q.height && q.bottom > innerHeight * .6 && q.top < innerHeight;
     box.style.bottom = hero ? Math.round(innerHeight - q.bottom) + 'px' : '';
+    const lift = hero ? innerHeight - q.bottom : parseFloat(getComputedStyle(box).bottom) || 48; /* keep the panel clear of the top bar */
+    panel.style.maxHeight = Math.max(260, innerHeight - lift - btn.offsetHeight - 12 - 84) + 'px';
     if (q.width) btn.style.width = q.width + 'px'; /* same size as the showreel button */ };
   addEventListener('scroll', watch, {passive: true}); addEventListener('resize', watch);
   new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
@@ -925,19 +927,21 @@ route();
   const ok = () => { const bad = Object.keys(rules).map(k => F[k]).filter(el => !check(el)); if (bad.length) { bad[0].focus(); return false; } return true; };
   const mail = () => { location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Project enquiry: ' + F.need.value + ' from ' + F.name.value.trim())}&body=${encodeURIComponent(brief())}`; };
   const wa = () => window.open(`https://wa.me/${num}?text=${encodeURIComponent(brief())}`, '_blank', 'noopener');
-  const send = $('#hireSend'), note = $('#hireNote'), done = $('#hireDone'), noteHTML = note.innerHTML;
-  /* one click: the enquiry is emailed to me from the site, and WhatsApp opens with the same brief.
+  const btns = [$('#hireWa'), $('#hireSend')], note = $('#hireNote'), done = $('#hireDone'), noteHTML = note.innerHTML;
+  /* two ways to send. Both email the enquiry to me from the site; "Send on WhatsApp" also opens WhatsApp with the same brief.
      WhatsApp opens inside the click itself so browsers do not block it; the email is already on its way. */
   f.addEventListener('submit', async e => { e.preventDefault(); if (F.botcheck.value || !ok()) return;
-    if (!SITE.web3forms) return num ? wa() : mail();
-    send.disabled = true; send.textContent = 'Sending'; note.innerHTML = noteHTML; delete note.dataset.kind;
-    const job = sendEnquiry({name: F.name.value.trim(), phone: F.phone.value.trim(), need: F.need.value, message: F.details.value.trim(), form: 'Hire me panel'});
-    if (num) wa();
+    const viaWa = !!num && e.submitter?.value !== 'email';
+    if (!SITE.web3forms) return viaWa ? wa() : mail();
+    const used = e.submitter || btns[0], label = used.textContent;
+    btns.forEach(b => b.disabled = true); used.textContent = 'Sending'; note.innerHTML = noteHTML; delete note.dataset.kind;
+    const job = sendEnquiry({name: F.name.value.trim(), phone: F.phone.value.trim(), need: F.need.value, message: F.details.value.trim(), form: 'Hire me panel', sent_via: viaWa ? 'WhatsApp + email' : 'Email'});
+    if (viaWa) wa();
     try { await job;
-      done.querySelector('.p').textContent = `Thanks, ${F.name.value.trim().split(' ')[0]}! Your enquiry is with me.${num ? ' WhatsApp has opened with the same details: tap send there to reach me even faster.' : ''} I'll get back to you on ${F.phone.value.trim()} soon.`;
+      done.querySelector('.p').textContent = `Thanks, ${F.name.value.trim().split(' ')[0]}! Your enquiry is with me.${viaWa ? ' WhatsApp has opened with the same details: tap send there to reach me even faster.' : ''} I'll get back to you on ${F.phone.value.trim()} soon.`;
       f.reset(); f.hidden = true; $('#hireDirect').hidden = true; done.hidden = false; $('#hireTitle').textContent = 'Enquiry sent ✓'; $('#hireAgain').focus({preventScroll:true}); dispatchEvent(new CustomEvent('enquiry')); }
-    catch { note.textContent = num ? "The email didn't go through, but WhatsApp has your details ready: just tap send there." : `That didn't go through. Email ${SITE.email} instead.`; note.dataset.kind = 'bad'; }
-    send.disabled = false; send.textContent = 'Send enquiry'; });
+    catch { note.textContent = viaWa ? "The email didn't go through, but WhatsApp has your details ready: just tap send there." : num ? "That didn't go through. Try Send on WhatsApp instead." : `That didn't go through. Email ${SITE.email} instead.`; note.dataset.kind = 'bad'; }
+    btns.forEach(b => b.disabled = false); used.textContent = label; });
   $('#hireAgain').addEventListener('click', () => { $('#hireTitle').textContent = 'Tell me about your project'; done.hidden = true; f.hidden = false; $('#hireDirect').hidden = !num; F.name.focus({preventScroll:true}); });
 })();
 
