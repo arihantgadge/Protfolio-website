@@ -75,20 +75,20 @@ footer a{transition:color .3s var(--e)}footer a:hover{color:var(--tomato)}
 /* opening screen, portfolio cover: giant word, photo in front, role and signature on the left.
    Alive while you look (mouse parallax, breathing glow, floating photo); on scroll the layers pull apart instead of just fading.
    --k is the scroll exit 0..1, --mx/--my the eased pointer -1..1, both set from script */
-#prof{position:absolute;inset:0;pointer-events:none;--pw:min(55vh,42vw);--k:0;--mx:0;--my:0;--cx:58%}
+#prof{position:absolute;inset:0;pointer-events:none;--pw:min(55vh,42vw);--k:0;--mx:0;--my:0;--cx:67%;--wt:clamp(64px,9vh,96px);--wf:min(19.5vw,34vh)}
 #prof .pglow{position:absolute;left:calc(var(--cx) - var(--pw) * 1.1);bottom:-10vh;width:calc(var(--pw) * 2.2);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(239,74,35,.42),rgba(150,30,12,.18) 55%,transparent);opacity:0;translate:calc(var(--mx) * 34px) calc(var(--my) * 22px + var(--k) * 20vh);animation:pfade 1.4s var(--e) .2s forwards,pbreathe 5s ease-in-out 1.6s infinite alternate}
-#prof .pword{position:absolute;left:0;right:0;top:clamp(64px,9vh,96px);text-align:center;white-space:nowrap;font-family:Playfair,serif;font-weight:400;font-stretch:87.5%;font-optical-sizing:auto;line-height:.8;font-size:min(19.5vw,34vh);color:#ead7bf;
+#prof .pword{position:absolute;left:0;right:0;top:var(--wt);text-align:center;white-space:nowrap;font-family:Playfair,serif;font-weight:400;font-stretch:87.5%;font-optical-sizing:auto;line-height:.8;font-size:var(--wf);color:#ead7bf;
   letter-spacing:calc(-.01em + var(--k) * .08em);translate:calc(var(--mx) * -16px) calc(var(--my) * -8px - var(--k) * 16vh);scale:calc(1 + var(--k) * .18);filter:blur(calc(var(--k) * 10px))}
 #prof .pword i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.35em) rotate(4deg);filter:blur(8px);animation:pletter 1.1s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i) * 55ms) forwards}
 #prof .pfoto{position:absolute;left:calc(var(--cx) - var(--pw) / 2);bottom:34px;width:var(--pw);aspect-ratio:826/1061;transform:translateY(40%);opacity:0;translate:calc(var(--mx) * 20px) calc(var(--my) * 10px + var(--k) * 22vh);scale:calc(1 - var(--k) * .14);transform-origin:50% 100%;animation:prise 1.3s cubic-bezier(.16,1,.3,1) .45s forwards}
 #prof .pfoto img{width:100%;height:100%;object-fit:contain;object-position:bottom;animation:pfloat 6s ease-in-out 1.8s infinite alternate;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 66%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 66%,transparent 98%);mask-composite:intersect}
-#prof .pl{position:absolute;left:32px;bottom:236px;width:min(calc(var(--cx) - var(--pw) / 2 - 56px),30rem);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);translate:calc(var(--mx) * 8px - var(--k) * 14vw) calc(var(--my) * 5px);opacity:calc(1 - var(--k) * 1.4)}
+#prof .pl{position:absolute;left:clamp(32px,4vw,72px);top:calc(var(--wt) + var(--wf) * .8 + 3vh);bottom:216px;width:calc(var(--cx) - var(--pw) / 2 - clamp(32px,4vw,72px) - 40px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.8vh,22px);translate:calc(var(--mx) * 8px - var(--k) * 14vw) calc(var(--my) * 5px);opacity:calc(1 - var(--k) * 1.4)}
 #prof .pl>*{opacity:0;transform:translateY(14px);animation:pin .8s var(--e) calc(.8s + var(--d,0) * 90ms) forwards}
-#prof .pk{letter-spacing:.32em;color:var(--ink)}
-#prof .pt{font-family:Playfair,serif;font-weight:400;font-stretch:87.5%;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;font-size:clamp(26px,3.3vw,54px);color:var(--ink)}
+#prof .pk{letter-spacing:.32em;color:var(--ink);font-size:clamp(11px,.9vw,14px)}
+#prof .pt{font-family:Playfair,serif;font-weight:400;font-stretch:87.5%;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;font-size:clamp(30px,4.6vw,84px);color:var(--ink)}
 #prof .pt span{color:var(--tomato)}
-#prof .pd{font-size:15px;line-height:1.5;color:rgba(244,241,234,.78);max-width:26rem}
-#prof .psig{display:flex;align-items:center;gap:14px;font-family:'Mrs Saint Delafield',cursive;font-size:clamp(34px,3.8vw,52px);line-height:1.1;color:var(--tomato);clip-path:inset(-20% 100% -20% 0);animation:pin .8s var(--e) calc(.8s + var(--d,0) * 90ms) forwards,psign 1.6s cubic-bezier(.65,0,.35,1) 1.3s forwards}
+#prof .pd{font-size:clamp(15px,1.25vw,20px);line-height:1.5;color:rgba(244,241,234,.8);max-width:34rem}
+#prof .psig{display:flex;align-items:center;gap:14px;font-family:'Mrs Saint Delafield',cursive;font-size:clamp(40px,4.6vw,72px);line-height:1.1;color:var(--tomato);clip-path:inset(-20% 100% -20% 0);animation:pin .8s var(--e) calc(.8s + var(--d,0) * 90ms) forwards,psign 1.6s cubic-bezier(.65,0,.35,1) 1.3s forwards}
 #prof .psig:after{content:"";flex:1;height:1px;background:rgba(239,74,35,.5)}
 @keyframes pfade{to{opacity:1}}@keyframes prise{to{transform:none;opacity:1}}@keyframes pin{to{opacity:1;transform:none}}
 @keyframes pletter{to{opacity:1;transform:none;filter:blur(0)}}@keyframes psign{to{clip-path:inset(-20% 0 -20% 0)}}
@@ -96,7 +96,7 @@ footer a{transition:color .3s var(--e)}footer a:hover{color:var(--tomato)}
 @media(max-height:760px){#prof .pd{display:none}}
 @media(max-height:640px){#prof .psig{display:none}}
 @media(max-width:760px){#prof{--pw:min(55vh,100vw);--cx:50%}#prof .pword{font-size:21vw;top:78px}#prof .psig{display:none}#prof .pl .pd{display:block;font-size:13px;max-width:30ch}
-  #prof .pl{left:18px;right:18px;width:auto;top:calc(78px + 21vw);bottom:auto;align-items:flex-start;gap:6px}#prof .pt{font-size:22px}#prof .pk{font-size:10px}}
+  #prof .pl{left:18px;right:18px;width:auto;top:calc(78px + 21vw);bottom:auto;justify-content:flex-start;align-items:flex-start;gap:6px}#prof .pt{font-size:22px}#prof .pk{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#prof *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}}
 #cross{display:none} /* the centre line and its plus sign are gone; the cover uses the whole screen */
 #cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'Geist Mono',monospace;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
