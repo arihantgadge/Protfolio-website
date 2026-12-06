@@ -231,6 +231,7 @@ footer a{transition:color .3s var(--e)}footer a:hover{color:var(--tomato)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:8px 12px;border-radius:99px;background:var(--tomato);color:#fff;font-weight:600;font-size:16px;line-height:24px;transition:transform .3s var(--e),background .3s var(--e);align-self:flex-start}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
 
+section[hidden],.mlist a[hidden]{display:none!important}
 /* results */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:1.5rem}
 .stat{background:var(--card);border:1px solid var(--soft);border-radius:1.5rem;padding:2rem;display:flex;flex-direction:column;gap:.75rem;transition:background-color .7s}
@@ -472,8 +473,8 @@ html.case-on{overflow:hidden}
     <a class="mi" href="#reel" data-for="Showreel"><span class="mono"></span><span class="mt">Showreel</span></a>
     <a class="mi" href="#work" data-for="Video work"><span class="mono"></span><span class="mt">Video work</span></a>
     <a class="mi" href="#web" data-for="Web work"><span class="mono"></span><span class="mt">Websites</span></a>
-    <a class="mi" href="#services" data-for="Services"><span class="mono"></span><span class="mt">Services</span></a>
-    <a class="mi" href="#results" data-for="Results"><span class="mono"></span><span class="mt">Results</span></a>
+    <a class="mi" href="#services" data-for="Services" hidden><span class="mono"></span><span class="mt">Services</span></a>
+    <a class="mi" href="#results" data-for="Results" hidden><span class="mono"></span><span class="mt">Results</span></a>
     <a class="mi" href="#pricing" data-for="Pricing"><span class="mono"></span><span class="mt">Pricing</span></a>
     <a class="mi" href="#about" data-for="About"><span class="mono"></span><span class="mt">About</span></a>
     <a class="mi" href="#faq" data-for="FAQ"><span class="mono"></span><span class="mt">Questions</span></a>
@@ -562,7 +563,7 @@ html.case-on{overflow:hidden}
     </div>
   </section>
 
-  <section class="sec" id="services" data-clip="Services">
+  <section class="sec" id="services" data-clip-off="Services" hidden><!-- hidden for now -->
     <h2 class="h" data-reveal data-fw>Two <span class="alt">crafts</span>, one desk</h2>
     <div class="grid2">
       <div class="lane"><h3>Video editing</h3><ul><li><b>V1</b>Short form reels</li><li><b>V2</b>Long form YouTube edits</li><li><b>V3</b>Brand films and ads</li><li><b>V4</b>Color and sound</li></ul></div>
@@ -575,7 +576,7 @@ html.case-on{overflow:hidden}
     </div>
   </section>
 
-  <section class="sec" id="results" data-clip="Results">
+  <section class="sec" id="results" data-clip-off="Results" hidden><!-- hidden for now -->
     <h2 class="h" data-reveal data-fw>Proof, not <span class="alt">promises</span></h2>
     <div class="stats" id="stats"></div>
     <div class="quotes">
@@ -995,7 +996,7 @@ route();
 const menu = $('#menu'), menuBtn = $('#menuBtn'), mlinks = $$('#menu .mlist a'), mitems = $$('#menu .mi'); let menuOpen = false;
 mitems.forEach((el, i) => el.style.setProperty('--i', i));
 menu.style.setProperty('--step', Math.min(70, 560 / Math.max(1, mitems.length - 1)) + 'ms');
-mlinks.forEach((a, i) => { a.querySelector('.mono').textContent = pad(i + 1); const t = a.querySelector('.mt'), s = t.textContent; t.innerHTML = `<b><i data-t="${s}">${s}</i></b>`; });
+let mnum = 0; mlinks.forEach(a => { a.querySelector('.mono').textContent = a.hidden ? '' : pad(++mnum); const t = a.querySelector('.mt'), s = t.textContent; t.innerHTML = `<b><i data-t="${s}">${s}</i></b>`; });
 function setMenu(open) {
   if (open === menuOpen) return; menuOpen = open; menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.firstChild.textContent = open ? 'CLOSE' : 'MENU';
   document.documentElement.classList.toggle('menu-on', open); if (open) { menu.scrollTop = 0; window.__lenis?.stop(); } else if (!caseOpen) window.__lenis?.start();
