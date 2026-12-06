@@ -899,7 +899,8 @@ route();
   const watch = () => { const r = cta.getBoundingClientRect(), v = r.top < innerHeight * .6 && r.bottom > innerHeight * .4; if (v !== inCta) { inCta = v; sync(); }
     /* on the hero, sit level with the showreel button; elsewhere drop to the corner */
     const q = reel.getBoundingClientRect(), hero = q.height && q.bottom > innerHeight * .6 && q.top < innerHeight;
-    box.style.bottom = hero ? Math.round(innerHeight - q.bottom) + 'px' : ''; };
+    box.style.bottom = hero ? Math.round(innerHeight - q.bottom) + 'px' : '';
+    if (q.width) btn.style.width = q.width + 'px'; /* same size as the showreel button */ };
   addEventListener('scroll', watch, {passive: true}); addEventListener('resize', watch);
   new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
   new MutationObserver(sync).observe($('#theater'), {attributes: true, attributeFilter: ['class']});
