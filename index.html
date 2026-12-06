@@ -815,6 +815,12 @@ const EDITS = [
 ];
 const STACK_N = 6, W = d => 'work/' + d + '/';
 $('#s1').innerHTML = EDITS.slice(0, STACK_N).map(e => `<a class="slide" href="#case-${slug(e.t)}" data-cursor-text="Watch the edit →"><div class="frame" style="background:var(--${e.c})"><div class="media"><video muted loop playsinline preload="none" poster="${W(e.dir)}wide.jpg" src="${W(e.dir)}loop.mp4"></video></div></div><span class="t">${e.t}</span></a>`).join('');
+const SITE_IDEA = {
+  'SaaS landing': 'A landing page for a software product. A bold first screen, clear feature blocks and one button, so visitors get the product in seconds and sign up.',
+  '3D product site': 'A product page built around a 3D model that turns and moves as you scroll. Made for products people want to see from every angle before they buy.',
+  'Studio portfolio': 'A portfolio for a studio or freelancer. A moving portrait sets the mood in the first second, then the work does the talking.',
+  'Brand story': 'A brand site that tells the story behind the product, one section at a time, with motion that keeps people scrolling to the end.',
+  'Launch page': 'A one-page site for a launch. A striking animated opening, the key details, and a sign-up or pre-order button nobody can miss.'};
 const builds = [['SaaS landing','sky','designs/helion-dispatch-landing.mp4'],['3D product site','tomato','designs/roadster-3d-car-landing.mp4'],['Studio portfolio','butter','aaaf/living-portrait-hero.mp4'],['Brand story','pink','designs/honey-bee-melli-landing.mp4'],['Launch page','sage','aaaf/medusa-jellyfish-hero.mp4']];
 $('#s2').innerHTML = builds.map(([t,c,v],i) => `<a class="slide" href="#case-${slug(t)}" data-cursor-text="View case →"><div class="frame" style="background:var(--${c})"><div class="chrome"><u></u><u></u><u></u><span>sample-site-0${i+1}.com</span></div><div class="media"><video muted loop playsinline preload="none" src="${R2+v}"></video></div></div><span class="t">${t}</span></a>`).join('');
 $$('.badge').forEach(b => b.innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#ef4a23"/><path id="bp" d="M100 30a70 70 0 1 1-.01 0" fill="none"/><text font-family="Archivo" font-weight="800" font-size="24" fill="#faf3e4" textLength="436" lengthAdjust="spacing"><textPath href="#bp">SCROLL · WATCH · SHARE · REPEAT ·</textPath></text><g stroke="#faf3e4" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="100" cy="100" r="17"/>${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<path d="M${100+27*Math.cos(a)} ${100+27*Math.sin(a)}L${100+36*Math.cos(a)} ${100+36*Math.sin(a)}"/>`}).join('')}</g></svg>`);
@@ -885,21 +891,21 @@ function renderCase(c, i) {
   $('#casePrev').href = '#case-' + CASES[(i - 1 + n) % n].id; $('#caseNext').href = '#case-' + next.id;
   const did = v ? ['Story edit and pacing', 'Color grade', 'Sound design and mix', 'Captions and social cutdowns'] : ['Design and art direction', 'Scroll and 3D motion', 'Build and launch', 'Speed and search basics'];
   caseBody.innerHTML = `
-    <header class="case-head"><p class="mono">Sample case · your project goes here</p><h2 class="h" id="caseTitle">${titleHTML(c.title)}</h2>
+    <header class="case-head"><p class="mono">${v ? 'Sample case' : 'Website concept · designed and built by me'}</p><h2 class="h" id="caseTitle">${titleHTML(c.title)}</h2>
       <dl class="case-meta mono"><div><dt>Role</dt><dd>${v ? 'Edit, color, sound' : 'Design, motion, build'}</dd></div></dl></header>
     <div class="case-frame" style="background:var(--${c.color})">${v
       ? `<div class="case-media">${crop(c.crop)}<span class="play" aria-hidden="true">PLAY</span><span class="case-cap mono">Sample still · the finished film plays here</span></div>`
       : `<div class="chrome"><u></u><u></u><u></u></div><div class="case-media"><video muted loop playsinline preload="auto" src="${c.video}"></video></div>`}</div>
     <div class="case-cols">
-      <section><h3>The brief</h3><p class="p">{{brief}}</p></section>
+      <section><h3>The idea</h3><p class="p">${SITE_IDEA[c.title] || ''}</p></section>
       <section><h3>What I did</h3><ul class="case-list">${did.map(x => `<li>${x}</li>`).join('')}</ul></section>
-      <section><h3>The result</h3><p class="case-stat">{{stat}}</p><p class="p">{{result}}</p></section>
+      <section><h3>Want this for your brand?</h3><p class="p">I'll build you a site in this style with your words, your colours and your product. It works on every phone, loads fast, and the code is yours.</p><p class="p">Tap the button below. Your enquiry comes pre-filled, so it takes ten seconds.</p></section>
     </div>
     ${v ? `<div class="ba-wrap"><h3>Raw footage against the final grade</h3>
       <div class="ba"><div class="crop after" data-crop="${c.crop}"></div><div class="crop before" data-crop="${c.crop}"></div>
         <span class="ba-tag l mono">Raw</span><span class="ba-tag r mono">Final grade</span><div class="ba-handle"><i>‹ ›</i></div>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare the raw footage with the final grade"></div></div>` : ''}
-    <div class="case-cta"><h3 class="h">Want one like <span class="alt">this</span></h3><a class="btn" href="#cta" data-start="${v ? 'Video editing' : 'A website'}">Start a project like this</a></div>
+    <div class="case-cta"><h3 class="h">Want one like <span class="alt">this</span></h3><a class="btn" href="#cta" data-start="${v ? 'Video editing' : 'A website'}" data-like="${c.title}">Get a site like this</a></div>
     <a class="case-next" href="#case-${next.id}"><span class="mono">Next case</span><span class="h">${titleHTML(next.title)} →</span></a>`;
   fillCrops(caseBody);
 }
@@ -919,7 +925,11 @@ addEventListener('hashchange', route);
 $('#caseClose').addEventListener('click', leaveCase);
 caseEl.addEventListener('input', e => { if (e.target.matches('.ba input')) e.target.parentElement.style.setProperty('--pos', e.target.value + '%'); });
 caseEl.addEventListener('click', e => { const a = e.target.closest('[data-start]'); if (!a) return; e.preventDefault();
-  const f = $('#cform'); if (f) f.elements.need.value = a.dataset.start; leaveCase();
+  const f = $('#cform'); if (f) { f.elements.need.value = a.dataset.start; if (a.dataset.like && !f.elements.message.value.trim()) f.elements.message.value = `Hi Arihant, I'd like a website like your "${a.dataset.like}" concept for my brand.
+
+What we do: 
+When I need it: 
+Budget: `; } leaveCase();
   window.__lenis ? window.__lenis.scrollTo('#cta', {duration:1.4}) : $('#cta').scrollIntoView(); });
 addEventListener('keydown', e => { if (!caseOpen) return;
   if (e.key === 'Escape') { e.preventDefault(); leaveCase(); }
