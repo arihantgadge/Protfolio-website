@@ -260,11 +260,10 @@ button.btn{border:0;cursor:pointer;font-family:inherit}button.btn:disabled{opaci
 footer{padding:2rem 5rem 5rem;display:flex;justify-content:space-between;border-top:1px solid var(--soft)}
 
 .logo,.acts a{white-space:nowrap}
-#sample{transition:opacity .3s var(--e)}
-@media(max-width:760px){.logo{font-size:15px;gap:7px;padding:0 10px;margin-left:-10px}.logo svg{width:18px;height:15px}.acts a{padding:0 11px;font-size:11px;gap:7px}#sample{left:18px;top:58px}.scrolled #sample{opacity:0}#cap{top:calc(50% - 70px)}}
+@media(max-width:760px){.logo{font-size:15px;gap:7px;padding:0 10px;margin-left:-10px}.logo svg{width:18px;height:15px}.acts a{padding:0 11px;font-size:11px;gap:7px}#cap{top:calc(50% - 70px)}}
 @media(max-width:600px){.tech{margin:0 1.4rem;gap:.6rem}.tech svg{width:1.9rem;height:1.9rem}.tech span{font-size:1.25rem}.ph:nth-child(-n+6):nth-child(odd){left:-1rem!important}.ph:nth-child(-n+6):nth-child(even){left:4rem!important}.ph:nth-child(n+7):nth-child(odd){right:-1rem!important}.ph:nth-child(n+7):nth-child(even){right:4rem!important}.ph:nth-child(1){top:1%!important}.ph:nth-child(2){top:17%!important}.ph:nth-child(3){top:33%!important}.ph:nth-child(4){top:49%!important}.ph:nth-child(5){top:65%!important}.ph:nth-child(6){top:81%!important}.ph:nth-child(7){top:9%!important}.ph:nth-child(8){top:25%!important}.ph:nth-child(9){top:41%!important}.ph:nth-child(10){top:57%!important}.ph:nth-child(11){top:73%!important}.ph:nth-child(12){top:89%!important}}
 /* menu */
-html.menu-on{overflow:hidden}.menu-on #sample{opacity:0}
+html.menu-on{overflow:hidden}
 .acts button{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid var(--text);border-radius:99px;font:500 12px Archivo,system-ui,sans-serif;letter-spacing:.06em;color:inherit;cursor:pointer;white-space:nowrap;background:color-mix(in srgb,var(--page) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s var(--e),color .3s var(--e),transform .3s var(--e)}
 .acts button:hover{background:var(--text);color:var(--page)}.acts button:active{transform:scale(.98)}
 .acts button b{position:relative;display:block;width:13px;height:9px}
@@ -376,7 +375,6 @@ html.case-on{overflow:hidden}
 #tl .head{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--tomato);left:0}
 #tl .head:before{content:"";position:absolute;left:-4px;top:-2px;border:5px solid transparent;border-top-color:var(--tomato)}
 #tc{min-width:8.5em;color:var(--tomato)}#sn{min-width:10em;text-align:right}
-#sample{position:fixed;left:32px;top:70px;z-index:61;background:var(--butter);color:#141110;padding:4px 8px;border-radius:4px}
 /* mascots */
 #buddies{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 #bub{position:fixed;left:0;top:0;z-index:71;pointer-events:none;background:#faf3e4;color:#141110;border:1px solid #141110;font-family:Playfair,serif;font-size:14px;line-height:20px;padding:6px 12px;border-radius:12px;white-space:nowrap;opacity:0;transition:opacity .3s var(--e)}
@@ -615,7 +613,6 @@ html.case-on{overflow:hidden}
   <div class="case-body" id="caseBody"></div>
 </div>
 <div id="clabel"><div><span>View case →&nbsp;</span><span>View case →&nbsp;</span></div></div>
-<div id="sample" class="mono">Preview · sample media</div>
 <div id="tl" class="mono"><span id="tc">00:00:00:00</span><div class="bar" id="bar"><i class="head" id="head"></i></div><span id="sn"></span><button id="bud" aria-pressed="true">Buddies on</button></div>
 <canvas id="buddies" aria-hidden="true"></canvas>
 <div id="bub" role="status"></div>
