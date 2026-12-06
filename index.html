@@ -76,8 +76,8 @@ footer a{transition:color .3s var(--e)}footer a:hover{color:var(--tomato)}
 #prof{position:absolute;inset:0;pointer-events:none;--pw:min(55vh,42vw);--col:calc((100vw - var(--pw)) / 2 - 64px)}
 #prof .pglow{position:absolute;left:50%;bottom:-10vh;width:calc(var(--pw) * 2.2);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(239,74,35,.42),rgba(150,30,12,.18) 55%,transparent);opacity:0;animation:pfade 1.4s var(--e) .2s forwards}
 #prof .pword{position:absolute;left:0;right:0;top:clamp(64px,9vh,96px);text-align:center;white-space:nowrap;font-family:Playfair,serif;font-weight:400;font-stretch:87.5%;font-optical-sizing:auto;letter-spacing:-.01em;line-height:.8;font-size:min(19.5vw,34vh);color:#ead7bf;opacity:0;transform:translateY(6vh);animation:pin 1.3s cubic-bezier(.16,1,.3,1) .15s forwards}
-#prof .pfoto{position:absolute;left:50%;bottom:34px;width:var(--pw);aspect-ratio:437/585;translate:-50% 0;transform:translateY(40%);opacity:0;animation:prise 1.3s cubic-bezier(.16,1,.3,1) .45s forwards}
-#prof .pfoto img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 72%,transparent);mask-composite:intersect}
+#prof .pfoto{position:absolute;left:50%;bottom:34px;width:var(--pw);aspect-ratio:826/1061;translate:-50% 0;transform:translateY(40%);opacity:0;animation:prise 1.3s cubic-bezier(.16,1,.3,1) .45s forwards}
+#prof .pfoto img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 66%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 66%,transparent 98%);mask-composite:intersect}
 #prof .pl,#prof .pr{position:absolute;bottom:236px;width:min(var(--col),26rem);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px)}
 #prof .pl{left:32px}#prof .pr{right:32px}
 #prof .pl>*,#prof .pr>*{opacity:0;transform:translateY(14px);animation:pin .8s var(--e) calc(.8s + var(--d,0) * 90ms) forwards}
@@ -499,7 +499,7 @@ html.case-on{overflow:hidden}
     <div id="prof">
       <div class="pglow"></div>
       <div class="pword" aria-hidden="true">PORTFOLIO</div>
-      <div class="pfoto"><img src="arihant.png" alt="Arihant Gadge" width="437" height="585"></div>
+      <div class="pfoto"><img src="arihant.png?v=2" alt="Arihant Gadge" width="826" height="1061"></div>
       <div class="pl">
         <span class="mono pk" style="--d:0">Independent</span>
         <h2 class="pt" style="--d:1">Video editor<br><span>&amp;</span> web developer</h2>
